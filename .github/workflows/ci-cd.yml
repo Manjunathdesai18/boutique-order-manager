@@ -5,6 +5,7 @@ on:
     branches: [ "main" ]
   pull_request:
     branches: [ "main" ]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -89,7 +90,7 @@ jobs:
     # Enable this job only after the VPS secrets and the DEPLOY_ENABLED
     # repository variable are configured. Until then, CI still tests and
     # publishes the image but never attempts an SSH deployment.
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.DEPLOY_ENABLED == 'true'
+    if: vars.DEPLOY_ENABLED == 'true' && (github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/main'))
     environment:
       name: production
 

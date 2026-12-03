@@ -182,7 +182,7 @@ Create a GitHub **production** environment and these repository secrets:
 | `VPS_SSH_KEY` | Private deploy key |
 | `VPS_DEPLOY_PATH` | Absolute path on the server, e.g. `/home/ubuntu/boutique` |
 
-Then add a repository **variable** (Settings → Secrets and variables → Actions → Variables) named `DEPLOY_ENABLED` with the value `true`. The deploy job only runs when this variable is exactly `true`, so leave it unset while preparing the server.
+Then add a repository **variable** (Settings → Secrets and variables → Actions → Variables) named `DEPLOY_ENABLED` with the value `true`. The deploy job only runs when this variable is exactly `true`, so leave it unset while preparing the server. Once it is `true`, open **Actions → CI/CD → Run workflow** (or push to `main`) to deploy.
 
 On the server, create the deploy directory with a `.env` that includes an `APP_IMAGE` line. The workflow updates that line with the new GHCR image tag. Keep the real `.env` only on the server.
 
