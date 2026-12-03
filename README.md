@@ -4,6 +4,26 @@ A production-ready Spring Boot platform for the **Airaa** boutique. It replaces 
 
 ---
 
+## Screenshots
+
+_Seeded demo catalog, captured from the local application._
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/storefront-home.png" alt="Airaa storefront homepage with hero and categories"></td>
+    <td width="50%"><img src="docs/screenshots/admin-dashboard.png" alt="Admin dashboard with order KPIs and revenue chart"></td>
+  </tr>
+  <tr>
+    <td colspan="2"><img src="docs/screenshots/storefront-collection.png" alt="Storefront product collection with category filters"></td>
+  </tr>
+  <tr>
+    <td width="68%"><img src="docs/screenshots/storefront-product.png" alt="Product detail modal with size, quantity and add to bag"></td>
+    <td width="32%"><img src="docs/screenshots/storefront-mobile.png" alt="Responsive mobile storefront"></td>
+  </tr>
+</table>
+
+---
+
 ## Feature Overview
 
 ### 1. Multi-item order slips
