@@ -1,0 +1,10 @@
+target/
+data/
+.env
+.idea/
+*.iml
+backups/
+nginx/certs/*.pem
+uploads/
+data_backup_*/
+

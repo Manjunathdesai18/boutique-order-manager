@@ -1,0 +1,18 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600" role="img" aria-label="Bangles">
+  <rect width="600" height="600" fill="#f6ecdf"/>
+  <circle cx="300" cy="300" r="238" fill="none" stroke="#b08d57" stroke-opacity="0.26" stroke-width="5"/>
+  <g fill="none" stroke="#4a3a2d" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="300" cy="318" rx="112" ry="96" transform="rotate(-14 300 318)"/>
+    <ellipse cx="300" cy="318" rx="92" ry="78" transform="rotate(16 300 318)"/>
+    <ellipse cx="300" cy="318" rx="70" ry="58" transform="rotate(-8 300 318)"/>
+    <path d="M196 232l-26-30M410 398l26 30"/>
+  </g>
+  <g fill="#b08d57">
+    <circle cx="300" cy="204" r="9"/>
+    <circle cx="220" cy="286" r="7"/>
+    <circle cx="380" cy="352" r="7"/>
+    <path d="M300 62l6 13 13 6-13 6-6 13-6-13-13-6 13-6z"/>
+    <path d="M462 300l5 11 11 5-11 5-5 11-5-11-11-5 11-5z" opacity="0.7"/>
+    <path d="M138 300l5 11 11 5-11 5-5 11-5-11-11-5 11-5z" opacity="0.7"/>
+  </g>
+</svg>

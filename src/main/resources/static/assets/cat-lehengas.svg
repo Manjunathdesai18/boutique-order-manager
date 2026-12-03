@@ -1,0 +1,21 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600" role="img" aria-label="Lehengas">
+  <rect width="600" height="600" fill="#f5e9dc"/>
+  <circle cx="300" cy="300" r="238" fill="none" stroke="#b08d57" stroke-opacity="0.26" stroke-width="5"/>
+  <g fill="none" stroke="#4a3a2d" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M252 252l-10-52c0-22 24-38 58-38s58 16 58 38l-10 52"/>
+    <path d="M242 207l-31 32 20 30M358 207l31 32-20 30"/>
+    <path d="M268 210c9 22 55 22 64 0"/>
+    <path d="M252 252h96"/>
+    <path d="M240 276h120l58 188c-54 27-182 27-236 0z"/>
+    <path d="M240 276c20 13 100 13 120 0"/>
+    <path d="M270 292l-31 160M300 292v160M330 292l31 160M255 300l-16 148M345 300l16 148"/>
+    <path d="M181 446c52 20 186 20 238 0"/>
+    <path d="M206 238c-24 60-4 114 26 146" stroke="#b08d57" stroke-width="10"/>
+  </g>
+  <g fill="#b08d57">
+    <path d="M300 118l5 11 11 5-11 5-5 11-5-11-11-5 11-5z"/>
+    <circle cx="300" cy="226" r="5"/>
+    <circle cx="286" cy="240" r="4"/>
+    <circle cx="314" cy="240" r="4"/>
+  </g>
+</svg>

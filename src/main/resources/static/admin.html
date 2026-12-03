@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Airaa · Studio Manager</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+    <link rel="stylesheet" href="styles.css?v=21">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <!-- LOGIN OVERLAY -->
+    <div id="login-screen" class="login-overlay hidden">
+        <div class="login-card">
+            <div class="login-brand">
+                <img class="brand-icon brand-mark" src="/assets/airaa-mark.png" alt="Airaa Designs" width="58" height="58">
+                <h2 id="login-shop-name">Boutique Manager</h2>
+                <p class="subtitle" id="login-shop-tagline">Sign in to manage tailoring orders &amp; measurements</p>
+            </div>
+            <form id="login-form">
+                <div id="login-error" class="login-error hidden"></div>
+                <div class="form-group">
+                    <label for="login-username">Username</label>
+                    <input type="text" id="login-username" autocomplete="username" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" autocomplete="current-password" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Sign In</button>
+            </form>
+            <a class="login-back" href="/">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+                Back to Home
+            </a>
+        </div>
+    </div>
+
+    <div class="app-shell">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="brand">
+                <img class="brand-icon brand-mark" src="/assets/airaa-mark.png" alt="" width="43" height="43">
+                <div style="min-width:0">
+                    <h1 id="sidebar-shop-name">Airaa Studio</h1>
+                    <span id="sidebar-shop-tagline">Boutique &amp; Tailoring</span>
+                </div>
+            </div>
+
+            <nav class="nav-menu">
+                <button class="nav-btn active" data-view="dashboard"><span class="nav-ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/></svg></span><span class="nav-label">Dashboard</span></button>
+                <button class="nav-btn" data-view="orders"><span class="nav-ico"><svg viewBox="0 0 24 24"><path d="M6 2.5h12a1 1 0 0 1 1 1V21l-3.5-2-3.5 2-3.5-2L5 21V3.5a1 1 0 0 1 1-1z"/><path d="M9 7.5h6M9 11h6M9 14.5h4"/></svg></span><span class="nav-label">Orders</span></button>
+                <button class="nav-btn" data-view="shop-orders"><span class="nav-ico"><svg viewBox="0 0 24 24"><path d="M4 7h16l-1.2 13H5.2L4 7z"/><path d="M8 7V5.5a4 4 0 0 1 8 0V7"/><path d="M9.5 11.5h5M9.5 15h3.5"/></svg></span><span class="nav-label">Online Orders</span><span class="nav-badge hidden" id="online-orders-badge">0</span></button>
+                <button class="nav-btn" data-view="customers"><span class="nav-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20.5c0-3.8 3.4-5.8 7.5-5.8s7.5 2 7.5 5.8"/></svg></span><span class="nav-label">Customers</span></button>
+                <button class="nav-btn" data-view="tailors"><span class="nav-ico"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.4"/><circle cx="6" cy="18" r="2.4"/><path d="M8.1 7.6 20 18M20 6 8.1 16.4"/></svg></span><span class="nav-label">Tailors &amp; Workload</span></button>
+                <button class="nav-btn" data-view="inventory"><span class="nav-ico"><svg viewBox="0 0 24 24"><path d="M21 8 12 3 3 8l9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg></span><span class="nav-label">Inventory</span></button>
+                <button class="nav-btn" data-view="storefront"><span class="nav-ico"><svg viewBox="0 0 24 24"><path d="M12 3.5 13.8 8 18.5 9.8 13.8 11.6 12 16.2 10.2 11.6 5.5 9.8 10.2 8z"/><path d="M18.5 15.5l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8z"/></svg></span><span class="nav-label">Storefront</span></button>
+                <button class="nav-btn" data-view="settings"><span class="nav-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.2 14.9a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5v.2a2 2 0 1 1-4 0v-.2a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H2.8a2 2 0 1 1 0-4h.2a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3h.1a1.7 1.7 0 0 0 1-1.5V2.8a2 2 0 1 1 4 0v.2a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9v.1a1.7 1.7 0 0 0 1.5 1h.2a2 2 0 1 1 0 4h-.2a1.7 1.7 0 0 0-1.5 1z"/></svg></span><span class="nav-label">Settings</span></button>
+            </nav>
+
+            <div class="sidebar-actions">
+                <button class="btn btn-primary btn-block" id="sidebar-new-order-btn">+ New Order</button>
+                <button class="btn btn-outline btn-block" id="sidebar-new-customer-btn">+ Add Customer</button>
+                <div class="sidebar-user">
+                    <div>
+                        <span id="logged-in-user">Admin</span>
+                        <span id="logged-in-role" class="role-badge">OWNER</span>
+                    </div>
+                    <button class="btn btn-sm btn-outline" id="logout-btn">Logout</button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <main class="main-content">
+            <!-- DASHBOARD VIEW -->
+            <section id="dashboard-view" class="view active">
+                <header class="page-header">
+                    <div>
+                        <h2>Dashboard</h2>
+                        <p class="subtitle">Daily tailoring schedule, fittings, and pending balances</p>
+                    </div>
+                    <button class="btn btn-primary" onclick="openOrderModal()">+ New Order</button>
+                </header>
+
+                <div class="kpi-grid">
+                    <div class="kpi-card">
+                        <span class="kpi-label">Active Orders</span>
+                        <strong class="kpi-value" id="kpi-active">0</strong>
+                    </div>
+                    <div class="kpi-card kpi-warn">
+                        <span class="kpi-label">Due Today</span>
+                        <strong class="kpi-value" id="kpi-due-today">0</strong>
+                    </div>
+                    <div class="kpi-card kpi-danger">
+                        <span class="kpi-label">Overdue</span>
+                        <strong class="kpi-value" id="kpi-overdue">0</strong>
+                    </div>
+                    <div class="kpi-card kpi-success">
+                        <span class="kpi-label">Ready for Pickup</span>
+                        <strong class="kpi-value" id="kpi-ready">0</strong>
+                    </div>
+                    <div class="kpi-card kpi-trial">
+                        <span class="kpi-label">Fittings · Next 3 Days</span>
+                        <strong class="kpi-value" id="kpi-trials">0</strong>
+                    </div>
+                    <div class="kpi-card kpi-accent">
+                        <span class="kpi-label">Pending Balance</span>
+                        <strong class="kpi-value" id="kpi-balance">₹0</strong>
+                    </div>
+                    <div class="kpi-card kpi-online" style="cursor:pointer" onclick="switchView('shop-orders')" title="Open online orders">
+                        <span class="kpi-label">Online Orders</span>
+                        <strong class="kpi-value" id="kpi-online-orders">0</strong>
+                    </div>
+                </div>
+
+                <div class="card chart-card">
+                    <div class="card-header">
+                        <h3>Monthly Revenue &amp; Order Summary</h3>
+                        <select id="chart-range" class="range-select">
+                            <option value="6" selected>Last 6 Months</option>
+                            <option value="12">Last 12 Months</option>
+                        </select>
+                    </div>
+                    <div class="chart-wrap">
+                        <canvas id="monthly-chart"></canvas>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Urgent Deliveries &amp; Fittings (Overdue &amp; Next 3 Days)</h3>
+                        <button class="btn btn-sm btn-outline" onclick="switchView('orders')">View All Orders</button>
+                    </div>
+                    <div class="table-wrap">
+                        <table class="responsive-table">
+                            <thead>
+                                <tr>
+                                    <th>Order #</th>
+                                    <th>Customer</th>
+                                    <th>Items</th>
+                                    <th>Fit / Delivery</th>
+                                    <th>Balance</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="urgent-orders-tbody">
+                                <tr><td colspan="7" class="empty-cell">Loading urgent orders...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ORDERS VIEW -->
+            <section id="orders-view" class="view">
+                <header class="page-header">
+                    <div>
+                        <h2>Orders</h2>
+                        <p class="subtitle">Multi-garment order slips, stitching stages, payments, and receipts</p>
+                    </div>
+                    <div class="header-actions">
+                        <button class="btn btn-outline" onclick="exportOrdersCsv()">⬇ Export CSV</button>
+                        <button class="btn btn-primary" onclick="openOrderModal()">+ New Order</button>
+                    </div>
+                </header>
+
+                <div class="toolbar">
+                    <input type="text" id="order-search" class="search-input" placeholder="Search by Order #, customer name, phone, or garment...">
+                    <div class="filter-tabs" id="status-tabs">
+                        <button class="tab-btn active" data-status="ALL">All</button>
+                        <button class="tab-btn" data-status="RECEIVED">Received</button>
+                        <button class="tab-btn" data-status="CUTTING">Cutting</button>
+                        <button class="tab-btn" data-status="STITCHING">Stitching</button>
+                        <button class="tab-btn" data-status="READY">Ready</button>
+                        <button class="tab-btn" data-status="DELIVERED">Delivered</button>
+                    </div>
+                    <select id="order-quick-filter" class="range-select">
+                        <option value="">All schedules</option>
+                        <option value="urgent">Urgent (next 3 days)</option>
+                        <option value="overdue">Overdue</option>
+                        <option value="due_today">Due today</option>
+                        <option value="trial_due">Fittings due</option>
+                    </select>
+                </div>
+
+                <div class="card">
+                    <div class="table-wrap">
+                        <table class="responsive-table">
+                            <thead>
+                                <tr>
+                                    <th>Order #</th>
+                                    <th>Customer</th>
+                                    <th>Garments</th>
+                                    <th>Fit / Delivery</th>
+                                    <th>Total / Paid / Bal</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="orders-tbody">
+                                <tr><td colspan="7" class="empty-cell">Loading orders...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="pagination-bar" id="orders-pagination"></div>
+                </div>
+            </section>
+
+            <!-- ONLINE SHOP ORDERS VIEW -->
+            <section id="shop-orders-view" class="view">
+                <header class="page-header">
+                    <div>
+                        <h2>Online Orders</h2>
+                        <p class="subtitle">Storefront purchases, UPI references, card payments, and delivery details</p>
+                    </div>
+                    <div class="header-actions">
+                        <button class="btn btn-outline" onclick="loadShopOrders()">Refresh</button>
+                        <a class="btn btn-outline" href="/" target="_blank" rel="noopener">Open Storefront &#8599;</a>
+                    </div>
+                </header>
+
+                <div id="shop-orders-setup" class="setup-banner hidden"></div>
+                <div class="shop-stat-grid" id="shop-order-stats"></div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Storefront Orders</h3>
+                        <span class="muted small" id="shop-orders-updated"></span>
+                    </div>
+                    <div class="table-wrap">
+                        <table class="responsive-table shop-orders-table">
+                            <thead>
+                                <tr>
+                                    <th>Order</th>
+                                    <th>Customer</th>
+                                    <th>Items</th>
+                                    <th>Payment</th>
+                                    <th>Total</th>
+                                    <th>Fulfilment</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="shop-orders-tbody">
+                                <tr><td colspan="7" class="empty-cell">Loading online orders...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CUSTOMERS VIEW -->
+            <section id="customers-view" class="view">
+                <header class="page-header">
+                    <div>
+                        <h2>Customers &amp; Measurements</h2>
+                        <p class="subtitle">Reusable fitting cards, measurement history, and order history</p>
+                    </div>
+                    <button class="btn btn-primary" onclick="openCustomerModal()">+ Add Customer</button>
+                </header>
+
+                <div class="toolbar">
+                    <input type="text" id="customer-search" class="search-input" placeholder="Search customer by name or 10-digit phone...">
+                </div>
+
+                <div id="customers-grid" class="customer-grid">
+                    <div class="empty-state">Loading customers...</div>
+                </div>
+                <div class="pagination-bar" id="customers-pagination"></div>
+            </section>
+
+            <!-- TAILORS VIEW -->
+            <section id="tailors-view" class="view">
+                <header class="page-header">
+                    <div>
+                        <h2>Tailors &amp; Karigar Workload</h2>
+                        <p class="subtitle">Assign cutting and stitching masters, track capacity and piece-rate wages</p>
+                    </div>
+                    <button class="btn btn-primary" onclick="openTailorModal()">+ Add Tailor</button>
+                </header>
+                <div id="tailor-grid" class="customer-grid">
+                    <div class="empty-state">Loading tailors...</div>
+                </div>
+            </section>
+
+            <!-- INVENTORY VIEW -->
+            <section id="inventory-view" class="view">
+                <header class="page-header">
+                    <div>
+                        <h2>Inventory · Fabric &amp; Ready-Made Stock</h2>
+                        <p class="subtitle">Lining cloth, borders, latkans, ready-made kurtis and sarees</p>
+                    </div>
+                    <button class="btn btn-primary" onclick="openInventoryModal()">+ Add Stock Item</button>
+                </header>
+
+                <div class="toolbar">
+                    <input type="text" id="inventory-search" class="search-input" placeholder="Search by SKU, name, or supplier...">
+                    <select id="inventory-category" class="range-select">
+                        <option value="ALL">All categories</option>
+                        <option value="FABRIC">Fabric</option>
+                        <option value="LINING">Lining</option>
+                        <option value="TRIM_LACE">Trim &amp; Lace</option>
+                        <option value="READY_MADE">Ready-made</option>
+                        <option value="ACCESSORY">Accessory</option>
+                    </select>
+                    <label class="checkbox-label"><input type="checkbox" id="inventory-low-stock"> Low stock only</label>
+                </div>
+
+                <div class="card">
+                    <div class="table-wrap">
+                        <table class="responsive-table">
+                            <thead>
+                                <tr>
+                                    <th>SKU</th>
+                                    <th>Item</th>
+                                    <th>Category</th>
+                                    <th>Stock</th>
+                                    <th>Reorder</th>
+                                    <th>Cost / Sell</th>
+                                    <th>Supplier</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="inventory-tbody">
+                                <tr><td colspan="8" class="empty-cell">Loading inventory...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SETTINGS VIEW -->
+            <section id="settings-view" class="view">
+                <header class="page-header">
+                    <div>
+                        <h2>Boutique Settings</h2>
+                        <p class="subtitle">Shop branding, GST, UPI collection, users, and password</p>
+                    </div>
+                </header>
+
+                <div class="settings-grid">
+                    <div class="card">
+                        <div class="card-header"><h3>Shop Branding &amp; Billing</h3></div>
+                        <form id="settings-form" class="modal-body">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="set-shop-name">Shop Name *</label>
+                                    <input type="text" id="set-shop-name" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="set-tagline">Tagline</label>
+                                    <input type="text" id="set-tagline">
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="set-phone">Shop Phone</label>
+                                    <input type="tel" id="set-phone">
+                                </div>
+                                <div class="form-group">
+                                    <label for="set-whatsapp-code">WhatsApp Country Code</label>
+                                    <input type="text" id="set-whatsapp-code" placeholder="91" maxlength="4">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="set-address">Shop Address</label>
+                                <input type="text" id="set-address">
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="set-gst">GST / Tax %</label>
+                                    <input type="number" id="set-gst" min="0" max="50" step="0.01">
+                                </div>
+                                <div class="form-group">
+                                    <label for="set-gstin">GSTIN</label>
+                                    <input type="text" id="set-gstin">
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="set-upi-id">UPI ID (for payment QR)</label>
+                                    <input type="text" id="set-upi-id" placeholder="shopname@bank">
+                                </div>
+                                <div class="form-group">
+                                    <label for="set-upi-name">UPI Payee Name</label>
+                                    <input type="text" id="set-upi-name">
+                                </div>
+                            </div>
+                            <p class="meta-text">Customers scan a QR containing this UPI ID and the exact order amount, then submit their UTR reference. You verify it in Online Orders. Leave blank to turn UPI off.</p>
+
+                            <div class="pay-settings-head">
+                                <h4>Online card payments</h4>
+                                <span id="razorpay-status" class="setup-pill">Not configured</span>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="set-razorpay-key">Razorpay Key ID</label>
+                                    <input type="text" id="set-razorpay-key" placeholder="rzp_live_... or rzp_test_..." autocomplete="off">
+                                </div>
+                                <div class="form-group">
+                                    <label for="set-razorpay-secret">Razorpay Key Secret</label>
+                                    <input type="password" id="set-razorpay-secret" placeholder="Leave blank to keep the saved secret" autocomplete="new-password">
+                                </div>
+                            </div>
+                            <p class="meta-text">Card payments use Razorpay Checkout. Add both keys to enable the card option at checkout. The secret is stored server-side and is never shown again. UPI and pay-at-store work without a gateway.</p>
+
+                            <div class="pay-settings-head">
+                                <h4>Customer OTP verification</h4>
+                                <span id="otp-status" class="setup-pill">Off</span>
+                            </div>
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="set-otp-enabled">
+                                Require an OTP to register a customer account or reset a password
+                            </label>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="set-sms-provider">SMS provider</label>
+                                    <select id="set-sms-provider">
+                                        <option value="NONE">Not configured</option>
+                                        <option value="CONSOLE">Console (local development only)</option>
+                                        <option value="MSG91">MSG91 (India)</option>
+                                        <option value="TWILIO">Twilio</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="set-sms-sender">Sender ID / From number</label>
+                                    <input type="text" id="set-sms-sender" placeholder="AIRAA or +1415...">
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="set-sms-key">API key / Account SID</label>
+                                    <input type="text" id="set-sms-key" autocomplete="off" placeholder="Leave blank to keep the saved key">
+                                </div>
+                                <div class="form-group">
+                                    <label for="set-sms-secret">API secret / Auth token</label>
+                                    <input type="password" id="set-sms-secret" autocomplete="new-password" placeholder="Leave blank to keep the saved secret">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="set-sms-template">MSG91 DLT template ID (not needed for Twilio)</label>
+                                <input type="text" id="set-sms-template">
+                            </div>
+                            <p class="meta-text">When enabled, new customers must verify their phone before an existing tailoring history is linked to their login. Password reset always requires an OTP. MSG91 needs a DLT-registered sender and template ID; Twilio needs a verified From number.</p>
+
+                            <div class="pay-settings-head">
+                                <h4>Email order notifications</h4>
+                                <span id="email-status" class="setup-pill">Off</span>
+                            </div>
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="set-email-enabled">
+                                Email customers and the studio when orders are placed, paid, or updated
+                            </label>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="set-smtp-host">SMTP host</label>
+                                    <input type="text" id="set-smtp-host" placeholder="smtp.gmail.com">
+                                </div>
+                                <div class="form-group">
+                                    <label for="set-smtp-port">SMTP port</label>
+                                    <input type="number" id="set-smtp-port" min="1" max="65535" value="587">
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="set-smtp-username">SMTP username</label>
+                                    <input type="text" id="set-smtp-username" autocomplete="off">
+                                </div>
+                                <div class="form-group">
+                                    <label for="set-smtp-password">SMTP password / app password</label>
+                                    <input type="password" id="set-smtp-password" autocomplete="new-password" placeholder="Leave blank to keep the saved password">
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="set-smtp-security">SMTP security</label>
+                                    <select id="set-smtp-security">
+                                        <option value="STARTTLS">STARTTLS (usually port 587)</option>
+                                        <option value="SSL">SSL/TLS (usually port 465)</option>
+                                        <option value="NONE">None (trusted relay only)</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="set-email-from">From email</label>
+                                    <input type="email" id="set-email-from" placeholder="orders@yourdomain.com">
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="set-email-from-name">From name</label>
+                                    <input type="text" id="set-email-from-name" placeholder="Airaa Designs">
+                                </div>
+                                <div class="form-group">
+                                    <label for="set-owner-email">Studio alert inbox</label>
+                                    <input type="email" id="set-owner-email" placeholder="owner@yourdomain.com">
+                                </div>
+                            </div>
+                            <p class="meta-text">Use an app password for Gmail, or SMTP credentials from Brevo, Resend, Zoho or your hosting provider. Emails are queued and retried automatically so a slow mail server never blocks checkout. Use the delivery log below to test and retry messages.</p>
+
+                            <div class="modal-footer inline-footer">
+                                <button type="submit" class="btn btn-primary">Save Settings</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header"><h3>Change My Password</h3></div>
+                        <form id="password-form" class="modal-body">
+                            <div class="form-group">
+                                <label for="pwd-current">Current Password *</label>
+                                <input type="password" id="pwd-current" autocomplete="current-password" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="pwd-new">New Password *</label>
+                                <input type="password" id="pwd-new" minlength="6" autocomplete="new-password" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="pwd-confirm">Confirm New Password *</label>
+                                <input type="password" id="pwd-confirm" minlength="6" autocomplete="new-password" required>
+                            </div>
+                            <div class="modal-footer inline-footer">
+                                <button type="submit" class="btn btn-primary">Update Password</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="card" id="notifications-card">
+                    <div class="card-header">
+                        <h3>Email Delivery Log</h3>
+                        <div class="header-actions">
+                            <button class="btn btn-sm btn-outline" type="button" onclick="sendTestEmail()">Send Test Email</button>
+                            <button class="btn btn-sm btn-outline" type="button" onclick="loadNotifications()">Refresh</button>
+                        </div>
+                    </div>
+                    <p class="meta-text">Recent automated emails. Failed messages can be retried after fixing the SMTP settings above. Emails are only queued when notifications are enabled.</p>
+                    <div class="table-wrap">
+                        <table class="responsive-table">
+                            <thead>
+                                <tr>
+                                    <th>Queued</th>
+                                    <th>To</th>
+                                    <th>Subject</th>
+                                    <th>Order</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="notifications-tbody">
+                                <tr><td colspan="6" class="empty-cell">Loading email log...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="card" id="users-card">
+                    <div class="card-header">
+                        <h3>Users &amp; Roles</h3>
+                        <button class="btn btn-sm btn-primary" onclick="openUserModal()">+ Add User</button>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Username</th>
+                                    <th>Role</th>
+                                    <th>Status</th>
+                                    <th>Created</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="users-tbody">
+                                <tr><td colspan="6" class="empty-cell">Loading users...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+            <!-- STOREFRONT CMS VIEW -->
+            <section id="storefront-view" class="view">
+                <header class="page-header">
+                    <div>
+                        <h2>Storefront Manager</h2>
+                        <p class="subtitle">Airaa products catalog, categories, and homepage media</p>
+                    </div>
+                    <div class="header-actions">
+                        <button class="btn btn-outline" onclick="switchView('shop-orders')">Online Orders</button>
+                        <a class="btn btn-outline" href="/" target="_blank" rel="noopener">Open Storefront &#8599;</a>
+                    </div>
+                </header>
+                <div class="filter-tabs st-tabs">
+                    <button class="tab-btn active" data-stab="products">Products Catalog</button>
+                    <button class="tab-btn" data-stab="categories">Categories</button>
+                    <button class="tab-btn" data-stab="banners">Homepage Manager</button>
+                </div>
+                <section id="st-products"></section>
+                <section id="st-categories" class="hidden"></section>
+                <section id="st-banners" class="hidden"></section>
+            </section>
+        </main>
+    </div>
+
+    <!-- MODAL: NEW ORDER -->
+    <div id="order-modal" class="modal-backdrop hidden">
+        <div class="modal modal-xl">
+            <div class="modal-header">
+                <h3>Create New Order Slip</h3>
+                <button class="close-btn" onclick="closeModal('order-modal')">&times;</button>
+            </div>
+            <form id="order-form" class="modal-body">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="order-customer-filter">Find &amp; Select Customer *</label>
+                        <input type="text" id="order-customer-filter" placeholder="Type name or phone to filter...">
+                        <select id="order-customer-id" required>
+                            <option value="">-- Select Customer --</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="hidden-label">&nbsp;</label>
+                        <button type="button" class="btn btn-outline" onclick="closeModal('order-modal'); openCustomerModal()">+ New Customer</button>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="order-trial-date">Trial / Fitting Date</label>
+                        <input type="date" id="order-trial-date">
+                    </div>
+                    <div class="form-group">
+                        <label for="order-delivery-date">Delivery Date *</label>
+                        <input type="date" id="order-delivery-date" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="order-fabric">Fabric / Material Notes</label>
+                        <input type="text" id="order-fabric" placeholder="Color, material, cotton/crepe lining...">
+                    </div>
+                    <div class="form-group">
+                        <label for="order-notes">Design &amp; Stitching Notes</label>
+                        <input type="text" id="order-notes" placeholder="Neck pattern, sleeve style, hooks, piping...">
+                    </div>
+                </div>
+
+                <div class="section-header">
+                    <h4 class="section-divider">Garments (Line Items)</h4>
+                    <button type="button" class="btn btn-sm btn-outline" onclick="addOrderItemRow()">+ Add Garment</button>
+                </div>
+                <div id="order-items-container" class="order-items-container"></div>
+
+                <datalist id="garment-presets">
+                    <option value="Designer Silk Blouse">
+                    <option value="Lining Blouse">
+                    <option value="Salwar Suit">
+                    <option value="Anarkali Kurti">
+                    <option value="Bridal Lehenga Choli">
+                    <option value="Gown">
+                    <option value="Saree Fall & Pico">
+                    <option value="Alteration">
+                </datalist>
+
+                <div class="totals-panel">
+                    <div class="totals-row"><span>Subtotal</span><strong id="order-subtotal">₹0</strong></div>
+                    <div class="totals-row"><span>GST (<span id="order-gst-percent">0</span>%)</span><span id="order-gst-amount">₹0</span></div>
+                    <div class="totals-row total"><span>Total Payable</span><strong id="order-total-display">₹0</strong></div>
+                </div>
+
+                <div class="form-row advance-row">
+                    <div class="form-group">
+                        <label for="order-advance">Advance Collected (₹)</label>
+                        <input type="number" id="order-advance" step="0.01" min="0" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label for="order-advance-mode">Advance Mode</label>
+                        <select id="order-advance-mode">
+                            <option value="CASH">Cash</option>
+                            <option value="UPI">UPI</option>
+                            <option value="CARD">Card</option>
+                            <option value="BANK_TRANSFER">Bank Transfer</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="order-advance-ref">Reference / UTR</label>
+                        <input type="text" id="order-advance-ref" placeholder="Optional">
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline" onclick="closeModal('order-modal')">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Order Slip</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: ADD / EDIT CUSTOMER & MEASUREMENTS -->
+    <div id="customer-modal" class="modal-backdrop hidden">
+        <div class="modal modal-xl">
+            <div class="modal-header">
+                <h3 id="customer-modal-title">Add Customer</h3>
+                <button class="close-btn" onclick="closeModal('customer-modal')">&times;</button>
+            </div>
+            <form id="customer-form" class="modal-body">
+                <input type="hidden" id="customer-id">
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="cust-name">Full Name *</label>
+                        <input type="text" id="cust-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="cust-phone">Phone (10 digits) *</label>
+                        <input type="tel" id="cust-phone" pattern="[0-9]{10}" maxlength="10" placeholder="9876543210" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="cust-address">Address</label>
+                    <input type="text" id="cust-address" placeholder="Street / Locality">
+                </div>
+
+                <h4 class="section-divider">Upper Body Measurements (inches)</h4>
+                <div class="measurement-form-grid">
+                    <div class="form-group"><label for="m-bust">Bust</label><input type="number" id="m-bust" step="0.25" min="0.1"></div>
+                    <div class="form-group"><label for="m-waist">Waist</label><input type="number" id="m-waist" step="0.25" min="0.1"></div>
+                    <div class="form-group"><label for="m-hip">Hip</label><input type="number" id="m-hip" step="0.25" min="0.1"></div>
+                    <div class="form-group"><label for="m-shoulder">Shoulder</label><input type="number" id="m-shoulder" step="0.25" min="0.1"></div>
+                    <div class="form-group"><label for="m-sleeve">Sleeve Length</label><input type="number" id="m-sleeve" step="0.25" min="0.1"></div>
+                    <div class="form-group"><label for="m-armhole">Armhole</label><input type="number" id="m-armhole" step="0.25" min="0.1"></div>
+                    <div class="form-group"><label for="m-blouse">Blouse Length</label><input type="number" id="m-blouse" step="0.25" min="0.1"></div>
+                    <div class="form-group"><label for="m-kurti">Kurti Length</label><input type="number" id="m-kurti" step="0.25" min="0.1"></div>
+                </div>
+
+                <h4 class="section-divider">Blouse Fit</h4>
+                <div class="measurement-form-grid">
+                    <div class="form-group"><label for="m-front-neck">Front Neck Depth</label><input type="number" id="m-front-neck" step="0.25" min="0.1"></div>
+                    <div class="form-group"><label for="m-back-neck">Back Neck Depth</label><input type="number" id="m-back-neck" step="0.25" min="0.1"></div>
+                    <div class="form-group"><label for="m-apex">Apex / Dart Point</label><input type="number" id="m-apex" step="0.25" min="0.1"></div>
+                    <div class="form-group"><label for="m-blouse-waist">Blouse Waist</label><input type="number" id="m-blouse-waist" step="0.25" min="0.1"></div>
+                </div>
+
+                <h4 class="section-divider">Lower Body Measurements</h4>
+                <div class="measurement-form-grid">
+                    <div class="form-group"><label for="m-waist-knee">Waist to Knee</label><input type="number" id="m-waist-knee" step="0.25" min="0.1"></div>
+                    <div class="form-group"><label for="m-salwar">Salwar Length</label><input type="number" id="m-salwar" step="0.25" min="0.1"></div>
+                    <div class="form-group"><label for="m-palazzo">Palazzo Length</label><input type="number" id="m-palazzo" step="0.25" min="0.1"></div>
+                    <div class="form-group"><label for="m-bottom-round">Bottom Round</label><input type="number" id="m-bottom-round" step="0.25" min="0.1"></div>
+                    <div class="form-group"><label for="m-lehenga">Lehenga Length</label><input type="number" id="m-lehenga" step="0.25" min="0.1"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="m-notes">Fit &amp; Style Preferences</label>
+                    <textarea id="m-notes" rows="2" placeholder="e.g., Boat neck, back hooks, loose sleeves..."></textarea>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline" onclick="closeModal('customer-modal')">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Customer</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: CUSTOMER PROFILE & HISTORY -->
+    <div id="customer-detail-modal" class="modal-backdrop hidden">
+        <div class="modal modal-xl">
+            <div class="modal-header">
+                <h3 id="detail-cust-name">Customer Profile</h3>
+                <button class="close-btn" onclick="closeModal('customer-detail-modal')">&times;</button>
+            </div>
+            <div class="modal-body" id="customer-detail-body"></div>
+        </div>
+    </div>
+
+    <!-- MODAL: ORDER DETAIL -->
+    <div id="order-detail-modal" class="modal-backdrop hidden">
+        <div class="modal modal-xl">
+            <div class="modal-header">
+                <h3 id="order-detail-title">Order Detail</h3>
+                <button class="close-btn" onclick="closeModal('order-detail-modal')">&times;</button>
+            </div>
+            <div class="modal-body" id="order-detail-body"></div>
+        </div>
+    </div>
+
+    <!-- MODAL: ONLINE ORDER DETAILS -->
+    <div id="shop-order-modal" class="modal-backdrop hidden">
+        <div class="modal modal-lg">
+            <div class="modal-header">
+                <h3>Online order</h3>
+                <button class="close-btn" onclick="closeModal('shop-order-modal')">&times;</button>
+            </div>
+            <div id="shop-order-detail" class="modal-body"></div>
+        </div>
+    </div>
+
+    <!-- MODAL: RECORD PAYMENT -->
+    <div id="payment-modal" class="modal-backdrop hidden">
+        <div class="modal modal-sm">
+            <div class="modal-header">
+                <h3>Record Payment</h3>
+                <button class="close-btn" onclick="closeModal('payment-modal')">&times;</button>
+            </div>
+            <form id="payment-form" class="modal-body">
+                <input type="hidden" id="payment-order-id">
+                <p id="payment-order-info" class="payment-info"></p>
+                <div class="form-group">
+                    <label for="payment-amount">Amount Received (₹) *</label>
+                    <input type="number" id="payment-amount" step="0.01" min="0.01" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="payment-mode">Payment Mode</label>
+                        <select id="payment-mode">
+                            <option value="CASH">Cash</option>
+                            <option value="UPI">UPI</option>
+                            <option value="CARD">Card</option>
+                            <option value="BANK_TRANSFER">Bank Transfer</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="payment-reference">Reference / UTR</label>
+                        <input type="text" id="payment-reference" placeholder="Optional">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="payment-note">Note</label>
+                    <input type="text" id="payment-note" placeholder="e.g., Balance paid on trial">
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline" onclick="closeModal('payment-modal')">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Payment</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: PRINTABLE RECEIPT -->
+    <div id="receipt-modal" class="modal-backdrop hidden">
+        <div class="modal modal-md">
+            <div class="modal-header no-print">
+                <h3>Order Slip / Receipt</h3>
+                <button class="close-btn" onclick="closeModal('receipt-modal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="receipt-print-area" class="receipt-paper"></div>
+            </div>
+            <div class="modal-footer no-print">
+                <button type="button" class="btn btn-outline" onclick="closeModal('receipt-modal')">Close</button>
+                <button type="button" class="btn btn-primary" onclick="window.print()">🖨 Print Receipt</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: TAILOR -->
+    <div id="tailor-modal" class="modal-backdrop hidden">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 id="tailor-modal-title">Add Tailor</h3>
+                <button class="close-btn" onclick="closeModal('tailor-modal')">&times;</button>
+            </div>
+            <form id="tailor-form" class="modal-body">
+                <input type="hidden" id="tailor-id">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="tailor-name">Tailor / Karigar Name *</label>
+                        <input type="text" id="tailor-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="tailor-phone">Phone</label>
+                        <input type="tel" id="tailor-phone">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="tailor-specialty">Specialty</label>
+                    <input type="text" id="tailor-specialty" placeholder="e.g., Blouse, Lehenga, Cutting">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="tailor-capacity">Daily Capacity (pieces) *</label>
+                        <input type="number" id="tailor-capacity" min="1" value="3" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="tailor-rate">Default Piece Rate (₹)</label>
+                        <input type="number" id="tailor-rate" min="0" step="0.01" value="0">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="checkbox-label"><input type="checkbox" id="tailor-active" checked> Active (accept new work)</label>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline" onclick="closeModal('tailor-modal')">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Tailor</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: INVENTORY ITEM -->
+    <div id="inventory-modal" class="modal-backdrop hidden">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 id="inventory-modal-title">Add Stock Item</h3>
+                <button class="close-btn" onclick="closeModal('inventory-modal')">&times;</button>
+            </div>
+            <form id="inventory-form" class="modal-body">
+                <input type="hidden" id="inventory-id">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="inv-sku">SKU *</label>
+                        <input type="text" id="inv-sku" placeholder="LIN-003" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="inv-category">Category *</label>
+                        <select id="inv-category" required>
+                            <option value="FABRIC">Fabric</option>
+                            <option value="LINING">Lining</option>
+                            <option value="TRIM_LACE">Trim &amp; Lace</option>
+                            <option value="READY_MADE">Ready-made</option>
+                            <option value="ACCESSORY">Accessory</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="inv-name">Item Name *</label>
+                    <input type="text" id="inv-name" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="inv-unit">Unit *</label>
+                        <input type="text" id="inv-unit" placeholder="meters / pieces / pairs" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="inv-supplier">Supplier</label>
+                        <input type="text" id="inv-supplier">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="inv-quantity">Opening Stock</label>
+                        <input type="number" id="inv-quantity" min="0" step="0.01" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label for="inv-reorder">Reorder Level</label>
+                        <input type="number" id="inv-reorder" min="0" step="0.01" value="5">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="inv-cost">Unit Cost (₹)</label>
+                        <input type="number" id="inv-cost" min="0" step="0.01" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label for="inv-selling">Selling Price (₹)</label>
+                        <input type="number" id="inv-selling" min="0" step="0.01" value="0">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline" onclick="closeModal('inventory-modal')">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Item</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: STOCK ADJUSTMENT -->
+    <div id="stock-modal" class="modal-backdrop hidden">
+        <div class="modal modal-sm">
+            <div class="modal-header">
+                <h3>Adjust Stock</h3>
+                <button class="close-btn" onclick="closeModal('stock-modal')">&times;</button>
+            </div>
+            <form id="stock-form" class="modal-body">
+                <input type="hidden" id="stock-item-id">
+                <p id="stock-item-info" class="payment-info"></p>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="stock-type">Movement</label>
+                        <select id="stock-type">
+                            <option value="IN">Stock In</option>
+                            <option value="OUT">Stock Out</option>
+                            <option value="ADJUSTMENT">Set / Adjust</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="stock-quantity">Quantity *</label>
+                        <input type="number" id="stock-quantity" step="0.01" min="0.01" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="stock-reason">Reason / Note</label>
+                    <input type="text" id="stock-reason" placeholder="e.g., Received from supplier, used for order ORD-2026-0004">
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline" onclick="closeModal('stock-modal')">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Movement</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: STOCK HISTORY -->
+    <div id="stock-history-modal" class="modal-backdrop hidden">
+        <div class="modal modal-md">
+            <div class="modal-header">
+                <h3 id="stock-history-title">Stock Movements</h3>
+                <button class="close-btn" onclick="closeModal('stock-history-modal')">&times;</button>
+            </div>
+            <div class="modal-body" id="stock-history-body"></div>
+        </div>
+    </div>
+
+    <!-- MODAL: CREATE USER -->
+    <div id="user-modal" class="modal-backdrop hidden">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Add User</h3>
+                <button class="close-btn" onclick="closeModal('user-modal')">&times;</button>
+            </div>
+            <form id="user-form" class="modal-body">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="user-username">Username *</label>
+                        <input type="text" id="user-username" minlength="3" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="user-fullname">Full Name *</label>
+                        <input type="text" id="user-fullname" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="user-password">Password *</label>
+                        <input type="password" id="user-password" minlength="6" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="user-role">Role *</label>
+                        <select id="user-role" required>
+                            <option value="STAFF">Staff</option>
+                            <option value="TAILOR">Tailor</option>
+                            <option value="CUSTOMER">Customer</option>
+                            <option value="OWNER">Owner</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="user-tailor">Linked tailor (for Tailor login)</label>
+                        <select id="user-tailor"><option value="">- none -</option></select>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline" onclick="closeModal('user-modal')">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Create User</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- TOAST CONTAINER -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <script src="app.js?v=19"></script>
+</body>
+</html>

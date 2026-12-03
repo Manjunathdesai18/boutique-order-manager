@@ -1,0 +1,19 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600" role="img" aria-label="Blouses">
+  <rect width="600" height="600" fill="#f7efe2"/>
+  <circle cx="300" cy="300" r="238" fill="none" stroke="#b08d57" stroke-opacity="0.26" stroke-width="5"/>
+  <g fill="none" stroke="#4a3a2d" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M300 168c-16 0-28 10-30 24H232c-24 10-38 34-42 62l-16 132c30 20 62 28 88 28 10 0 19-2 38-2s28 2 38 2c26 0 58-8 88-28l-16-132c-4-28-18-52-42-62h-38c-2-14-14-24-30-24z"/>
+    <path d="M270 194c0 22 12 34 30 34s30-12 30-34"/>
+    <path d="M246 214l-15 47M354 214l15 47"/>
+    <path d="M199 268c34 13 168 13 202 0"/>
+    <path d="M204 302c34 13 158 13 192 0"/>
+    <path d="M300 196v68"/>
+  </g>
+  <g fill="#b08d57">
+    <circle cx="300" cy="282" r="6"/>
+    <circle cx="300" cy="316" r="6"/>
+    <circle cx="300" cy="350" r="6"/>
+    <path d="M300 74l6 13 13 6-13 6-6 13-6-13-13-6 13-6z"/>
+    <path d="M300 470l5 11 11 5-11 5-5 11-5-11-11-5 11-5z" opacity="0.7"/>
+  </g>
+</svg>

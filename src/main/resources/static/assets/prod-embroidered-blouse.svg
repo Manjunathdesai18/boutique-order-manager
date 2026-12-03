@@ -1,0 +1,113 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800" viewBox="0 0 600 800" role="img" aria-label="Kaftan Embroidered Blouse">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0" stop-color="#f3e3d9"/>
+      <stop offset="1" stop-color="#e3c8bd"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#c9a874"/>
+      <stop offset="1" stop-color="#9c7440"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.3" r="0.72">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.6"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <g id="bloom">
+      <g fill="none">
+        <circle r="4"/>
+        <circle cx="0" cy="-9" r="5"/><circle cx="8" cy="-3" r="5"/>
+        <circle cx="5" cy="8" r="5"/><circle cx="-5" cy="8" r="5"/><circle cx="-8" cy="-3" r="5"/>
+      </g>
+    </g>
+    <g id="tassel">
+      <path d="M0 0v30" fill="none" stroke="#b08d57" stroke-width="2"/>
+      <path d="M-9 30h18l-4 34c-2 8-8 8-10 0z" fill="#b08d57" fill-opacity="0.75" stroke="#9c7440" stroke-width="1.2"/>
+      <path d="M-4 66v8M0 66v10M4 66v8" stroke="#b08d57" stroke-width="1.4"/>
+      <circle cy="28" r="4" fill="#f3e3d9" stroke="#b08d57" stroke-width="1.4"/>
+    </g>
+  </defs>
+  <rect width="600" height="800" fill="url(#bg)"/>
+  <rect width="600" height="800" fill="url(#glow)"/>
+
+  <g opacity="0.07" fill="#ffffff">
+    <path d="M0 0h200L470 800H250z"/>
+    <path d="M440 0h70l90 300v160z"/>
+  </g>
+
+  <g fill="none" stroke="#9c4a5e" stroke-width="1.4" opacity="0.4">
+    <use href="#bloom" transform="translate(104 180) scale(0.9)"/>
+    <use href="#bloom" transform="translate(486 208) rotate(20) scale(0.75)"/>
+    <use href="#bloom" transform="translate(120 552) rotate(-12) scale(0.8)"/>
+    <use href="#bloom" transform="translate(486 560) rotate(16) scale(0.9)"/>
+    <use href="#bloom" transform="translate(300 120) scale(0.6)"/>
+  </g>
+  <g fill="#b08d57" opacity="0.4">
+    <circle cx="78" cy="300" r="2"/><circle cx="522" cy="322" r="2"/>
+    <circle cx="92" cy="620" r="2"/><circle cx="510" cy="612" r="2"/>
+    <circle cx="160" cy="256" r="1.6"/><circle cx="442" cy="280" r="1.6"/>
+  </g>
+
+  <rect x="28" y="28" width="544" height="744" fill="none" stroke="url(#gold)" stroke-opacity="0.5" stroke-width="1.4"/>
+  <rect x="40" y="40" width="520" height="720" fill="none" stroke="#9c4a5e" stroke-opacity="0.22"/>
+
+  <g transform="translate(300 348)" fill="none">
+    <circle r="118" stroke="#b08d57" stroke-width="1.4" opacity="0.7"/>
+    <circle r="118" stroke="#b08d57" stroke-width="4" stroke-dasharray="1 12" opacity="0.4"/>
+    <g fill="#9c4a5e" fill-opacity="0.14" stroke="#9c4a5e" stroke-width="1.7">
+      <path d="M0-96C32-78 32-28 0-10-32-28-32-78 0-96Z"/>
+      <path d="M0-96C32-78 32-28 0-10-32-28-32-78 0-96Z" transform="rotate(45)"/>
+      <path d="M0-96C32-78 32-28 0-10-32-28-32-78 0-96Z" transform="rotate(90)"/>
+      <path d="M0-96C32-78 32-28 0-10-32-28-32-78 0-96Z" transform="rotate(135)"/>
+      <path d="M0-96C32-78 32-28 0-10-32-28-32-78 0-96Z" transform="rotate(180)"/>
+      <path d="M0-96C32-78 32-28 0-10-32-28-32-78 0-96Z" transform="rotate(225)"/>
+      <path d="M0-96C32-78 32-28 0-10-32-28-32-78 0-96Z" transform="rotate(270)"/>
+      <path d="M0-96C32-78 32-28 0-10-32-28-32-78 0-96Z" transform="rotate(315)"/>
+    </g>
+    <circle r="38" fill="#9c4a5e" fill-opacity="0.16" stroke="#b08d57" stroke-width="1.6"/>
+    <g stroke="#b08d57" opacity="0.95">
+      <use href="#bloom" transform="scale(1.4)"/>
+    </g>
+    <circle r="6" fill="#b08d57" stroke="none"/>
+    <g fill="#b08d57" opacity="0.8">
+      <circle cx="0" cy="-108" r="2"/><circle cx="76" cy="76" r="2"/>
+      <circle cx="-76" cy="76" r="2"/><circle cx="108" cy="0" r="2"/><circle cx="-108" cy="0" r="2"/>
+    </g>
+  </g>
+
+  <g fill="none" stroke="#b08d57" stroke-width="1.5" opacity="0.8">
+    <path d="M252 432c-14 12-28 22-46 34"/>
+    <path d="M348 432c14 12 28 22 46 34"/>
+  </g>
+
+  <g transform="translate(206 466) rotate(-8)">
+    <use href="#tassel"/>
+  </g>
+  <g transform="translate(394 466) rotate(8)">
+    <use href="#tassel"/>
+  </g>
+
+  <g fill="none" stroke="url(#gold)" stroke-width="1.3" opacity="0.55" transform="translate(300 138)">
+    <path d="M-30 0c10-14 50-14 60 0M-22-8c8-8 36-8 44 0"/>
+    <circle cy="8" r="2.4" fill="#b08d57" stroke="none"/>
+  </g>
+
+  <g>
+    <rect x="28" y="664" width="544" height="108" fill="#e6cdc2" opacity="0.6"/>
+    <path d="M28 664h544M28 726h544" fill="none" stroke="url(#gold)" stroke-width="1.5" opacity="0.85"/>
+    <g fill="none" stroke="#9c4a5e" stroke-width="1.5" opacity="0.75">
+      <path d="M44 700a20 20 0 0 0 40 0M84 700a20 20 0 0 0 40 0M124 700a20 20 0 0 0 40 0M164 700a20 20 0 0 0 40 0M204 700a20 20 0 0 0 40 0M244 700a20 20 0 0 0 40 0M284 700a20 20 0 0 0 40 0M324 700a20 20 0 0 0 40 0M364 700a20 20 0 0 0 40 0M404 700a20 20 0 0 0 40 0M444 700a20 20 0 0 0 40 0M484 700a20 20 0 0 0 40 0M524 700a20 20 0 0 0 40 0"/>
+    </g>
+    <g stroke="#b08d57" stroke-width="1.4" opacity="0.75">
+      <path d="M64 714v10M104 714v10M144 714v10M184 714v10M224 714v10M264 714v10M304 714v10M344 714v10M384 714v10M424 714v10M464 714v10M504 714v10M544 714v10"/>
+    </g>
+    <g fill="#9c4a5e" opacity="0.7">
+      <circle cx="64" cy="744" r="2"/><circle cx="104" cy="744" r="2"/><circle cx="144" cy="744" r="2"/><circle cx="184" cy="744" r="2"/>
+      <circle cx="224" cy="744" r="2"/><circle cx="264" cy="744" r="2"/><circle cx="304" cy="744" r="2"/><circle cx="344" cy="744" r="2"/>
+      <circle cx="384" cy="744" r="2"/><circle cx="424" cy="744" r="2"/><circle cx="464" cy="744" r="2"/><circle cx="504" cy="744" r="2"/><circle cx="544" cy="744" r="2"/>
+    </g>
+  </g>
+
+  <g fill="none" stroke="#b08d57" stroke-width="1.2" opacity="0.5">
+    <path d="M48 56h30M48 56v30M552 56h-30M552 56v30M48 744h30M48 744v-30M552 744h-30M552 744v-30"/>
+  </g>
+</svg>

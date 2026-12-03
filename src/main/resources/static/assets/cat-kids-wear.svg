@@ -1,0 +1,19 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600" role="img" aria-label="Kids wear">
+  <rect width="600" height="600" fill="#f5eee1"/>
+  <circle cx="300" cy="300" r="238" fill="none" stroke="#b08d57" stroke-opacity="0.26" stroke-width="5"/>
+  <g fill="none" stroke="#4a3a2d" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M300 156c-30 0-48 18-52 40l-52 26 24 54 30-14v134h100V262l30 14 24-54-52-26c-4-22-22-40-52-40z"/>
+    <path d="M268 178c4 16 14 26 32 26s28-10 32-26"/>
+    <path d="M300 204v92"/>
+    <path d="M262 306c25 11 51 11 76 0"/>
+    <path d="M300 296c-10 14-10 24 0 34 10-10 10-20 0-34z" stroke="#b08d57" stroke-width="9"/>
+    <circle cx="300" cy="150" r="14"/>
+  </g>
+  <g fill="#b08d57">
+    <circle cx="268" cy="336" r="5"/>
+    <circle cx="332" cy="336" r="5"/>
+    <path d="M300 424l5 11 11 5-11 5-5 11-5-11-11-5 11-5z"/>
+    <path d="M140 230l5 11 11 5-11 5-5 11-5-11-11-5 11-5z" opacity="0.7"/>
+    <path d="M460 370l5 11 11 5-11 5-5 11-5-11-11-5 11-5z" opacity="0.7"/>
+  </g>
+</svg>

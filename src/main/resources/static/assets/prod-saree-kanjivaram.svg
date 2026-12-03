@@ -1,0 +1,106 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800" viewBox="0 0 600 800" role="img" aria-label="Kanjivaram Pure Silk Saree">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.35" y2="1">
+      <stop offset="0" stop-color="#552032"/>
+      <stop offset="1" stop-color="#2d0c18"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f6e0b6"/>
+      <stop offset="0.5" stop-color="#d6af75"/>
+      <stop offset="1" stop-color="#a87e46"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.3" r="0.72">
+      <stop offset="0" stop-color="#e8c28c" stop-opacity="0.2"/>
+      <stop offset="1" stop-color="#e8c28c" stop-opacity="0"/>
+    </radialGradient>
+    <g id="petal">
+      <path d="M0-100C26-74 26-36 0-6-26-36-26-74 0-100Z"/>
+    </g>
+    <g id="paisley">
+      <path d="M0 0c18-8 30-24 28-42-2-14-14-22-25-16-10 5-14 18-6 26 6 6 16 4 18-4"/>
+    </g>
+  </defs>
+  <rect width="600" height="800" fill="url(#bg)"/>
+  <rect width="600" height="800" fill="url(#glow)"/>
+
+  <g opacity="0.06" fill="#ffffff">
+    <path d="M0 0h200L470 800H270z"/>
+    <path d="M430 0h90l80 260v190z"/>
+  </g>
+
+  <g opacity="0.11" stroke="#e6c692" stroke-width="1">
+    <path d="M60 0v800M100 0v800M140 0v800M180 0v800M220 0v800M260 0v800M300 0v800M340 0v800M380 0v800M420 0v800M460 0v800M500 0v800M540 0v800"/>
+    <path d="M0 60h600M0 100h600M0 140h600M0 180h600M0 220h600M0 260h600M0 300h600M0 340h600M0 380h600M0 420h600M0 460h600M0 500h600M0 540h600M0 580h600M0 620h600"/>
+  </g>
+
+  <g fill="none" stroke="#e6c692" stroke-width="1.2" opacity="0.3">
+    <use href="#paisley" transform="translate(150 236)"/>
+    <use href="#paisley" transform="translate(448 214) rotate(24)"/>
+    <use href="#paisley" transform="translate(118 508) rotate(-16)"/>
+    <use href="#paisley" transform="translate(486 470) rotate(18)"/>
+    <use href="#paisley" transform="translate(160 600) rotate(-8) scale(0.8)"/>
+    <use href="#paisley" transform="translate(456 604) rotate(14) scale(0.8)"/>
+  </g>
+
+  <rect x="28" y="28" width="544" height="744" fill="none" stroke="url(#gold)" stroke-opacity="0.5" stroke-width="1.4"/>
+  <rect x="40" y="40" width="520" height="720" fill="none" stroke="#e6c692" stroke-opacity="0.18"/>
+
+  <g transform="translate(300 332)" fill="none" stroke="url(#gold)">
+    <circle r="128" stroke-width="1.3" opacity="0.65"/>
+    <circle r="128" stroke-width="5" stroke-dasharray="1 13" opacity="0.45"/>
+    <circle r="98" stroke-width="1" opacity="0.45"/>
+    <g opacity="0.8" stroke-width="1.6">
+      <use href="#petal"/>
+      <use href="#petal" transform="rotate(30)"/>
+      <use href="#petal" transform="rotate(60)"/>
+      <use href="#petal" transform="rotate(90)"/>
+      <use href="#petal" transform="rotate(120)"/>
+      <use href="#petal" transform="rotate(150)"/>
+      <use href="#petal" transform="rotate(180)"/>
+      <use href="#petal" transform="rotate(210)"/>
+      <use href="#petal" transform="rotate(240)"/>
+      <use href="#petal" transform="rotate(270)"/>
+      <use href="#petal" transform="rotate(300)"/>
+      <use href="#petal" transform="rotate(330)"/>
+    </g>
+    <circle r="46" fill="#6d2439" fill-opacity="0.55" stroke-width="1.6"/>
+    <g opacity="0.9" stroke-width="1.4">
+      <use href="#petal" transform="rotate(15) scale(0.4)"/>
+      <use href="#petal" transform="rotate(60) scale(0.4)"/>
+      <use href="#petal" transform="rotate(105) scale(0.4)"/>
+      <use href="#petal" transform="rotate(150) scale(0.4)"/>
+      <use href="#petal" transform="rotate(195) scale(0.4)"/>
+      <use href="#petal" transform="rotate(240) scale(0.4)"/>
+      <use href="#petal" transform="rotate(285) scale(0.4)"/>
+      <use href="#petal" transform="rotate(330) scale(0.4)"/>
+    </g>
+    <circle r="11" fill="#e6c692" fill-opacity="0.9" stroke-width="1"/>
+  </g>
+
+  <g fill="#e6c692" opacity="0.75">
+    <circle cx="300" cy="180" r="2.4"/>
+    <circle cx="154" cy="332" r="2"/>
+    <circle cx="446" cy="332" r="2"/>
+    <circle cx="300" cy="484" r="2"/>
+    <circle cx="205" cy="237" r="1.8"/>
+    <circle cx="395" cy="427" r="1.8"/>
+  </g>
+
+  <g>
+    <rect x="28" y="664" width="544" height="108" fill="#2b0b17" opacity="0.55"/>
+    <path d="M28 664h544" fill="none" stroke="url(#gold)" stroke-width="2"/>
+    <path d="M44 714l16-18 16 18h16l16-18 16 18h16l16-18 16 18h16l16-18 16 18h16l16-18 16 18h16l16-18 16 18h16l16-18 16 18h16l16-18 16 18h16l16-18 16 18h16l16-18 16 18h16l16-18 16 18" fill="none" stroke="url(#gold)" stroke-width="1.5" opacity="0.85"/>
+    <path d="M44 694h512" fill="none" stroke="url(#gold)" stroke-width="0.8" opacity="0.4"/>
+    <path d="M28 734h544" fill="none" stroke="url(#gold)" stroke-width="1" opacity="0.55"/>
+    <g fill="#e6c692" opacity="0.8">
+      <circle cx="56" cy="752" r="2"/><circle cx="88" cy="752" r="2"/><circle cx="120" cy="752" r="2"/><circle cx="152" cy="752" r="2"/>
+      <circle cx="184" cy="752" r="2"/><circle cx="216" cy="752" r="2"/><circle cx="248" cy="752" r="2"/><circle cx="280" cy="752" r="2"/>
+      <circle cx="312" cy="752" r="2"/><circle cx="344" cy="752" r="2"/><circle cx="376" cy="752" r="2"/><circle cx="408" cy="752" r="2"/>
+      <circle cx="440" cy="752" r="2"/><circle cx="472" cy="752" r="2"/><circle cx="504" cy="752" r="2"/><circle cx="536" cy="752" r="2"/>
+    </g>
+  </g>
+
+  <g fill="none" stroke="url(#gold)" stroke-width="1.2" opacity="0.5">
+    <path d="M48 56h30M48 56v30M552 56h-30M552 56v30M48 744h30M48 744v-30M552 744h-30M552 744v-30"/>
+  </g>
+</svg>

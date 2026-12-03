@@ -1,0 +1,23 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600" role="img" aria-label="Sarees">
+  <rect width="600" height="600" fill="#f7efe4"/>
+  <circle cx="300" cy="300" r="238" fill="none" stroke="#b08d57" stroke-opacity="0.26" stroke-width="5"/>
+  <g fill="none" stroke="#4a3a2d" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M300 158v-28c0-26 36-30 42-6"/>
+    <path d="M300 158 196 226h208z"/>
+    <path d="M220 233c-18 78-30 150-34 222 55 25 173 25 228 0-4-72-16-144-34-222"/>
+    <path d="M262 258c-8 62-11 121-9 178"/>
+    <path d="M300 252c0 64 0 123 0 184"/>
+    <path d="M338 258c8 62 11 121 9 178"/>
+    <path d="M382 242c-44 40-85 78-121 118l-18 88"/>
+    <path d="M360 260c-42 36-79 72-111 108"/>
+    <path d="M189 441c52 20 170 20 222 0"/>
+  </g>
+  <g fill="#b08d57">
+    <path d="M300 96l5 11 11 5-11 5-5 11-5-11-11-5 11-5z"/>
+    <circle cx="352" cy="292" r="5"/>
+    <circle cx="330" cy="316" r="5"/>
+    <circle cx="308" cy="340" r="5"/>
+    <circle cx="286" cy="364" r="5"/>
+    <circle cx="264" cy="388" r="5"/>
+  </g>
+</svg>

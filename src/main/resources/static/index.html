@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Airaa — Finest Indian Ethnic Wear</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="storefront.css?v=23">
+</head>
+<body>
+    <!-- ================= Announcement ================= -->
+    <div class="announce">
+        <div class="announce-inner">
+            <span class="announce-text">Handpicked weaves <span class="announce-star">✦</span> Made-to-measure couture</span>
+            <a href="#stitching">Book a fitting <span aria-hidden="true">→</span></a>
+        </div>
+    </div>
+
+    <!-- ================= Top navigation (sticky) ================= -->
+    <header class="topbar">
+        <div class="topbar-inner">
+            <button class="icon-btn hamburger" id="menu-btn" aria-label="Open menu">☰</button>
+
+            <a href="/" class="brand" aria-label="Airaa home">
+                <img class="brand-mark" src="/assets/airaa-mark.png" alt="" width="46" height="46">
+                <span class="brand-text">
+                    <span class="wordmark">Airaa</span>
+                    <span class="brand-subtitle" id="brand-subtitle">Patterns Crafted with Soul</span>
+                </span>
+            </a>
+
+            <nav class="topnav-desktop" aria-label="Primary">
+                <a href="#products" data-nav-cat="">Shop</a>
+                <a href="#products" data-nav-cat="new">New Arrivals</a>
+                <a href="#stitching">The Atelier</a>
+                <a href="#track">Track Order</a>
+            </nav>
+
+            <div class="searchbar-wrap">
+                <div class="searchbar">
+                    <input type="search" id="search-input" placeholder="Search silks, sarees, lehengas…" autocomplete="off" aria-label="Search the collection">
+                    <button class="search-btn" id="search-btn" aria-label="Search">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                    </button>
+                </div>
+            </div>
+
+            <div class="topbar-icons">
+                <button class="icon-btn" id="wishlist-btn" aria-label="Wishlist">
+                    <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-9.2A3.8 3.8 0 0 1 12 8a3.8 3.8 0 0 1 7 2.8C19 15.6 12 20 12 20z"/></svg></span><span class="badge" id="wishlist-count">0</span>
+                </button>
+                <button class="icon-btn" id="account-btn" aria-label="Account">
+                    <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.2"/><path d="M5 19.2c1.4-3 3.8-4.4 7-4.4s5.6 1.4 7 4.4"/></svg></span>
+                </button>
+                <button class="icon-btn" id="bag-btn" aria-label="Shopping bag">
+                    <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 8h11l-.8 12H7.3L6.5 8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg></span><span class="badge" id="cart-count">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ================= Slide-out navigation drawer ================= -->
+    <div class="drawer-overlay" id="drawer-overlay"></div>
+    <aside class="drawer" id="drawer" aria-label="Menu">
+        <div class="drawer-head">
+            <span class="drawer-brand">
+                <img class="brand-mark brand-mark-sm" src="/assets/airaa-mark.png" alt="" width="34" height="34">
+                <span class="wordmark">Airaa</span>
+            </span>
+            <button class="icon-btn" id="drawer-close" aria-label="Close menu">✕</button>
+        </div>
+        <nav class="drawer-nav">
+            <p class="drawer-section">Shop by Category</p>
+            <div id="drawer-categories"></div>
+            <a href="#products" class="drawer-link" data-drawer-cat="new">New Arrivals</a>
+            <a href="#stitching" class="drawer-link">Custom Stitching</a>
+            <a href="#track" class="drawer-link">Track Tailoring Order</a>
+            <a href="/tailor.html" class="drawer-link">Tailor Login</a>
+            <a href="/admin.html" class="drawer-link">Admin Login</a>
+        </nav>
+    </aside>
+
+    <main>
+        <!-- ================= Editorial hero ================= -->
+        <section class="hero" id="hero" aria-labelledby="hero-title">
+            <div class="hero-shell">
+                <div class="hero-copy">
+                    <p class="eyebrow">Airaa Designs · The Festive Atelier</p>
+                    <h1 class="hero-title" id="hero-title">Heirloom weaves,<br><em>made for your moment.</em></h1>
+                    <p class="hero-lead">Handpicked silks, festive edits and made-to-measure couture — brought to life in our in-house atelier and finished to your measure.</p>
+                    <div class="hero-actions">
+                        <a class="btn btn-primary" href="#products">Explore the Collection</a>
+                        <a class="btn btn-text" href="#stitching">Custom Stitching <span aria-hidden="true">→</span></a>
+                    </div>
+                    <ul class="hero-notes" aria-label="Airaa highlights">
+                        <li>Handpicked fabrics</li>
+                        <li>Made to measure</li>
+                        <li>In-house atelier</li>
+                    </ul>
+                </div>
+
+                <div class="hero-stage">
+                    <div class="hero-frame" id="hero-frame"></div>
+                    <p class="hero-stage-note">Patterns crafted with soul.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= Categories ================= -->
+        <section class="categories" aria-labelledby="categories-title">
+            <div class="section-head">
+                <div>
+                    <p class="eyebrow">Shop by</p>
+                    <h2 id="categories-title">Categories</h2>
+                </div>
+                <p class="section-note">Sarees, lehengas, kurta sets and more — find the silhouette for your next celebration.</p>
+            </div>
+            <div class="category-row">
+                <div class="category-strip" id="category-strip" aria-label="Shop by category"></div>
+                <a class="category-link" href="#products">View all pieces <span aria-hidden="true">→</span></a>
+            </div>
+        </section>
+
+        <!-- ================= Assurance strip ================= -->
+        <section class="assurance" aria-label="Why shop with Airaa">
+            <div class="assurance-inner">
+                <div class="assurance-item">
+                    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 25c3-7 8-12 15-15M10 27c2-5 5-8 9-10"/><path d="M18 7c2-3 5-4 8-3-1 3-3 5-6 6"/><path d="M8 18c-3 1-5 3-5 6 3 0 6-1 8-3"/></svg>
+                    <div><strong>Handpicked Weaves</strong><span>Curated silks &amp; textiles</span></div>
+                </div>
+                <div class="assurance-item">
+                    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 9h22v4H5zM7 13v13h18V13"/><path d="M12 26v-7h8v7M9 6l2 3M23 6l-2 3"/></svg>
+                    <div><strong>Made to Measure</strong><span>Cut to your measurements</span></div>
+                </div>
+                <div class="assurance-item">
+                    <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="9" cy="24" r="3"/><circle cx="23" cy="24" r="3"/><path d="m10 21 5-11h5l3 14M18 10l-2 6h7M7 7h6"/></svg>
+                    <div><strong>In-House Atelier</strong><span>Stitched by our tailors</span></div>
+                </div>
+                <div class="assurance-item">
+                    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 24V9l10-5 10 5v15l-10 5-10-5z"/><path d="M16 4v25M6 9l10 5 10-5"/></svg>
+                    <div><strong>Track Every Stitch</strong><span>Live order updates</span></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= Track tailoring order ================= -->
+        <section class="track-bar" id="track" aria-labelledby="track-title">
+            <div class="track-inner">
+                <div class="track-copy">
+                    <p class="eyebrow light">Atelier updates</p>
+                    <h2 id="track-title">Follow every stitch.</h2>
+                    <p>From measurements and cutting to trial and delivery — see exactly where your tailoring order stands.</p>
+                    <button class="btn btn-light-outline" id="track-login-btn">Customer Login</button>
+                </div>
+
+                <div class="track-panel">
+                    <form id="track-form" class="track-form">
+                        <div class="field">
+                            <label for="track-order">Order number</label>
+                            <input type="text" id="track-order" placeholder="e.g. ORD-2026-0001" required>
+                        </div>
+                        <div class="field">
+                            <label for="track-phone">Registered phone</label>
+                            <input type="tel" id="track-phone" placeholder="10-digit mobile number" inputmode="numeric" required>
+                        </div>
+                        <button type="submit" class="btn btn-gold">Check Status</button>
+                    </form>
+                    <div id="track-result" class="track-result hidden"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= Storefront ================= -->
+        <section class="storefront" id="products" aria-labelledby="collection-title">
+            <div class="storefront-head">
+                <div class="collection-title">
+                    <p class="eyebrow">The Collection</p>
+                    <h2 id="collection-title">Pieces with a story</h2>
+                    <p class="section-note">Handpicked weaves and ready-to-wear edits, refreshed through the season.</p>
+                </div>
+                <div class="filters">
+                    <div class="pill-row" id="category-pills"></div>
+                    <select id="sort-select" aria-label="Sort collection">
+                        <option value="newest">Newest</option>
+                        <option value="price_asc">Price: Low to High</option>
+                        <option value="price_desc">Price: High to Low</option>
+                    </select>
+                </div>
+            </div>
+            <div class="product-grid" id="product-grid"></div>
+            <div class="load-more-wrap">
+                <button class="btn btn-outline hidden" id="load-more">Load more</button>
+                <div class="grid-msg" id="grid-msg"></div>
+            </div>
+        </section>
+
+        <!-- ================= Custom stitching ================= -->
+        <section class="stitching" id="stitching" aria-labelledby="stitching-title">
+            <div class="stitching-inner">
+                <div class="stitching-copy">
+                    <p class="eyebrow">The Atelier</p>
+                    <h2 id="stitching-title">Made to your measure,<br><em>finished by hand.</em></h2>
+                    <p class="section-note">Bring your fabric or choose from the boutique. We record measurements, freeze a snapshot on your order, schedule a trial, and stitch blouse, lehenga, saree fall and kids wear in-house.</p>
+                    <ol class="stitch-steps">
+                        <li>
+                            <span class="step-no">01</span>
+                            <div><strong>Consult</strong><span>Visit the boutique or message us on WhatsApp with the garment you have in mind.</span></div>
+                        </li>
+                        <li>
+                            <span class="step-no">02</span>
+                            <div><strong>Measure</strong><span>We record your measurements and a design reference photo before cutting.</span></div>
+                        </li>
+                        <li>
+                            <span class="step-no">03</span>
+                            <div><strong>Follow</strong><span>Track live status from received and cutting through trial, ready and delivery.</span></div>
+                        </li>
+                    </ol>
+                    <a class="btn btn-dark" href="#track">Track an existing order</a>
+                </div>
+
+                <aside class="stitch-card" aria-label="The Airaa atelier">
+                    <img class="stitch-card-mark" src="/assets/airaa-mark.png" alt="Airaa Designs emblem" width="132" height="132">
+                    <p class="stitch-quote">“Every stitch carries the signature of the hand that made it.”</p>
+                    <p class="stitch-meta">Blouse · Lehenga · Saree fall · Kids wear</p>
+                    <span class="stitch-card-line" aria-hidden="true"></span>
+                    <p class="stitch-card-small">Measured in store · Trial scheduled · Delivered with care</p>
+                </aside>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-main">
+            <div class="footer-brand">
+                <img class="footer-logo" src="/assets/airaa-logo.png" alt="Airaa Designs" width="82" height="82">
+                <p class="footer-wordmark">Airaa Designs</p>
+                <p id="footer-tagline">Finest Indian ethnic wear &amp; bespoke tailoring.</p>
+                <div id="footer-info" class="footer-info"></div>
+                <p class="footer-note">In-store pickup · Boutique visits by appointment</p>
+            </div>
+
+            <div class="footer-col">
+                <h3>Explore</h3>
+                <a href="#products">The Collection</a>
+                <a href="#products">New Arrivals</a>
+                <a href="#stitching">Custom Stitching</a>
+                <a href="#track">Track Order</a>
+            </div>
+
+            <div class="footer-col">
+                <h3>Portals</h3>
+                <a href="/customer.html">Customer Portal</a>
+                <a href="/tailor.html">Tailor Portal</a>
+                <a href="/admin.html">Admin Login</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© Airaa Designs</span>
+            <span>Patterns crafted with soul</span>
+        </div>
+    </footer>
+
+    <!-- ================= Product detail modal ================= -->
+    <div class="modal-overlay hidden" id="product-modal-overlay">
+        <div class="modal product-modal" role="dialog" aria-modal="true">
+            <button class="modal-close" data-close="product-modal-overlay" aria-label="Close">✕</button>
+            <div class="product-detail" id="product-detail"></div>
+        </div>
+    </div>
+
+    <!-- ================= Shopping bag drawer ================= -->
+    <div class="drawer-overlay" id="bag-overlay"></div>
+    <aside class="bag-drawer" id="bag-drawer" aria-label="Shopping bag">
+        <div class="drawer-head">
+            <span>Your Bag</span>
+            <button class="icon-btn" id="bag-close" aria-label="Close bag">✕</button>
+        </div>
+        <div class="bag-items" id="bag-items"></div>
+        <div class="bag-footer" id="bag-footer"></div>
+    </aside>
+
+    <!-- ================= Checkout modal ================= -->
+    <div class="modal-overlay hidden" id="checkout-overlay">
+        <div class="modal checkout-modal" role="dialog" aria-modal="true">
+            <button class="modal-close" data-close="checkout-overlay" aria-label="Close">✕</button>
+            <h3>Checkout</h3>
+            <form id="checkout-form">
+                <div class="checkout-grid">
+                    <div class="field"><label>Full name *</label><input name="customerName" required></div>
+                    <div class="field"><label>10-digit phone *</label><input name="customerPhone" inputmode="numeric" required minlength="10" maxlength="10"></div>
+                    <div class="field full"><label>Email for order updates (optional)</label><input type="email" name="customerEmail" autocomplete="email" maxlength="150" placeholder="you@example.com"></div>
+                    <div class="field full"><label>Delivery</label>
+                        <select name="deliveryType" id="delivery-type">
+                            <option value="PICKUP">Store Pickup</option>
+                            <option value="DELIVERY">Home Delivery</option>
+                        </select>
+                    </div>
+                    <div class="field full hidden" id="address-field"><label>Delivery address *</label><textarea name="shippingAddress" rows="2"></textarea></div>
+                    <div class="field full"><label>Payment method</label>
+                        <div class="pay-choice pay-choice-cards">
+                            <label class="pay-option" data-pay-option="UPI">
+                                <input type="radio" name="paymentMode" value="UPI" checked>
+                                <span class="pay-option-copy">
+                                    <strong>UPI</strong>
+                                    <span>GPay, PhonePe, Paytm or any UPI app</span>
+                                </span>
+                                <span class="pay-option-note" id="pay-note-upi"></span>
+                            </label>
+                            <label class="pay-option" data-pay-option="CARD">
+                                <input type="radio" name="paymentMode" value="CARD">
+                                <span class="pay-option-copy">
+                                    <strong>Credit / debit card</strong>
+                                    <span>Secure Razorpay checkout</span>
+                                </span>
+                                <span class="pay-option-note" id="pay-note-card"></span>
+                            </label>
+                            <label class="pay-option" data-pay-option="COD">
+                                <input type="radio" name="paymentMode" value="COD">
+                                <span class="pay-option-copy">
+                                    <strong>Pay at store / on delivery</strong>
+                                    <span>Cash or card at pickup or delivery</span>
+                                </span>
+                                <span class="pay-option-note">Always available</span>
+                            </label>
+                        </div>
+                        <p class="pay-hint" id="payment-hint"></p>
+                    </div>
+                </div>
+                <div id="checkout-summary"></div>
+                <div id="checkout-payment-preview" class="checkout-payment-preview hidden"></div>
+                <button type="submit" class="btn btn-dark btn-block" id="place-order-btn">Place order</button>
+                <p class="muted" id="checkout-note"></p>
+            </form>
+            <div id="checkout-success" class="checkout-success hidden"></div>
+        </div>
+    </div>
+
+    <!-- ================= Login / Register modal ================= -->
+    <div class="modal-overlay hidden" id="auth-overlay">
+        <div class="modal auth-modal" role="dialog" aria-modal="true">
+            <button class="modal-close" data-close="auth-overlay" aria-label="Close">✕</button>
+            <h3 id="auth-title">Login</h3>
+            <div class="auth-tabs" id="auth-tabs">
+                <button type="button" class="auth-tab active" data-auth="login">Login</button>
+                <button type="button" class="auth-tab" data-auth="register">Register</button>
+            </div>
+            <form id="login-form">
+                <div class="field"><label>Username or phone</label><input name="username" required></div>
+                <div class="field"><label>Password</label><input type="password" name="password" required></div>
+                <button type="submit" class="btn btn-dark btn-block">Login</button>
+                <button type="button" class="auth-link" id="forgot-password-btn">Forgot password?</button>
+            </form>
+            <form id="register-form" class="hidden">
+                <div class="field"><label>Your name</label><input name="name" required></div>
+                <div class="field"><label>10-digit phone</label><input name="phone" inputmode="numeric" required minlength="10" maxlength="10"></div>
+                <div class="field hidden" id="register-otp-field">
+                    <label>Phone OTP</label>
+                    <div class="otp-row">
+                        <input name="otp" inputmode="numeric" maxlength="6" placeholder="6-digit code">
+                        <button type="button" class="btn btn-outline btn-sm" id="register-otp-btn">Send OTP</button>
+                    </div>
+                    <p class="muted small" id="register-otp-note"></p>
+                </div>
+                <div class="field"><label>Password (min 6)</label><input type="password" name="password" required minlength="6"></div>
+                <button type="submit" class="btn btn-dark btn-block">Create Account</button>
+            </form>
+            <form id="reset-form" class="hidden">
+                <p class="muted small">Enter your registered phone number. We will send a 6-digit OTP to verify it.</p>
+                <div class="field"><label>10-digit phone</label><input name="phone" inputmode="numeric" required minlength="10" maxlength="10"></div>
+                <div class="field">
+                    <label>Phone OTP</label>
+                    <div class="otp-row">
+                        <input name="otp" inputmode="numeric" maxlength="6" placeholder="6-digit code">
+                        <button type="button" class="btn btn-outline btn-sm" id="reset-otp-btn">Send OTP</button>
+                    </div>
+                    <p class="muted small" id="reset-otp-note"></p>
+                </div>
+                <div class="field"><label>New password (min 6)</label><input type="password" name="newPassword" required minlength="6"></div>
+                <button type="submit" class="btn btn-dark btn-block">Reset Password</button>
+                <button type="button" class="auth-link" id="reset-back-btn">Back to login</button>
+            </form>
+            <p class="muted small">Tailors &amp; staff can log in here; administrators use <a href="/admin.html">Admin</a>, tailors use <a href="/tailor.html">Tailor portal</a>.</p>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script src="storefront.js?v=21"></script>
+</body>
+</html>

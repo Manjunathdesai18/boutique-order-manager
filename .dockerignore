@@ -1,0 +1,13 @@
+target/
+data/
+.git/
+.gitignore
+.env
+.idea/
+*.iml
+docs/
+backups/
+README.md
+uploads/
+data_backup_*/
+

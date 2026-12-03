@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Airaa — Tailor Portal</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="storefront.css?v=23">
+    <style>
+        .portal { max-width: 1100px; margin: 0 auto; padding: 20px 16px 48px; }
+        .portal-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; border-bottom: 1px solid var(--line); padding-bottom: 14px; margin-bottom: 18px; }
+        .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-bottom: 16px; }
+        .kpi { border: 1px solid var(--line); border-radius: var(--radius); padding: 12px; background: #fff; }
+        .kpi .num { font-size: 22px; font-weight: 700; font-family: var(--serif); }
+        .kpi .lbl { font-size: 11px; text-transform: uppercase; letter-spacing: 0.4px; color: var(--muted); }
+        .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+        .card { border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; margin-bottom: 14px; background: #fff; }
+        .card h3 { margin: 0 0 8px; font-family: var(--serif); }
+        .kv { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; font-size: 13px; }
+        .kv div b { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 0.4px; color: var(--muted); }
+        .status-pill { display: inline-block; padding: 3px 10px; border-radius: 999px; background: var(--bg-soft); font-size: 11px; font-weight: 600; }
+        .meas-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; font-size: 13px; }
+        .meas-grid b { display: block; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 1px; }
+        .photo-strip { display: flex; gap: 8px; overflow-x: auto; margin-top: 8px; }
+        .photo-strip img { width: 84px; height: 84px; object-fit: cover; border-radius: 8px; border: 1px solid var(--line); cursor: pointer; }
+        .capacity { height: 8px; background: var(--bg-soft); border-radius: 4px; overflow: hidden; margin-top: 4px; }
+        .capacity > span { display: block; height: 100%; background: var(--ink); }
+        .hidden { display: none !important; }
+        .gate { text-align: center; padding: 60px 16px; }
+    </style>
+</head>
+<body>
+    <header class="topbar"><div class="topbar-inner">
+        <a href="/" class="brand"><img class="brand-mark" src="/assets/airaa-mark.png" alt="" width="42" height="42"><span class="brand-text"><span class="wordmark">Airaa</span><span class="brand-subtitle">Tailor Portal</span></span></a>
+        <div class="topbar-icons"><button class="btn btn-outline" id="logout-btn">Logout</button></div>
+    </div></header>
+
+    <main class="portal">
+        <div id="gate" class="gate hidden"><h2>Tailor login required</h2><p class="muted">Your karigar portal is available after signing in.</p><a class="btn btn-dark" href="/">Go to Airaa</a></div>
+
+        <div id="portal" class="hidden">
+            <div class="portal-head"><div><h2 style="margin:0;font-family:var(--serif)" id="welcome">My Queue</h2><div class="muted small" id="profile-line"></div></div><a class="btn btn-outline" href="/">Back to shop</a></div>
+
+            <div class="kpis" id="kpis"></div>
+
+            <div class="tabs">
+                <button class="pill active" data-filter="active">Active</button>
+                <button class="pill" data-filter="ready">Ready</button>
+                <button class="pill" data-filter="all">All</button>
+            </div>
+
+            <div id="assignments"></div>
+        </div>
+    </main>
+
+    <script src="tailor.js?v=17"></script>
+</body>
+</html>

@@ -1,0 +1,111 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800" viewBox="0 0 600 800" role="img" aria-label="Bridal Net Lehenga Choli">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0" stop-color="#421730"/>
+      <stop offset="1" stop-color="#240a1c"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f4ddb2"/>
+      <stop offset="0.5" stop-color="#d3ac70"/>
+      <stop offset="1" stop-color="#a87e46"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.32" r="0.7">
+      <stop offset="0" stop-color="#f0c9b8" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#f0c9b8" stop-opacity="0"/>
+    </radialGradient>
+    <g id="diamond">
+      <path d="M0-7L7 0 0 7-7 0z"/>
+    </g>
+  </defs>
+  <rect width="600" height="800" fill="url(#bg)"/>
+  <rect width="600" height="800" fill="url(#glow)"/>
+
+  <g opacity="0.07" fill="#f0c9b8">
+    <path d="M0 0h180L450 800H230z"/>
+    <path d="M450 0h80l70 240v150z"/>
+  </g>
+
+  <g opacity="0.16" stroke="#e8c9a6" stroke-width="1">
+    <path d="M-40 140L300-200M60 220L400-120M160 300L500-40M260 380L600 40M360 460L700 120M-140 60L200-280M-240-20L100-360"/>
+    <path d="M-40 660L300 1000M60 580L400 920M160 500L500 840M260 420L600 760M360 340L700 680M-140 740L200 1080M-240 820L100 1160"/>
+  </g>
+  <g fill="#e8c9a6" opacity="0.18">
+    <use href="#diamond" transform="translate(120 180)"/>
+    <use href="#diamond" transform="translate(480 210) scale(0.8)"/>
+    <use href="#diamond" transform="translate(160 560) scale(0.9)"/>
+    <use href="#diamond" transform="translate(460 540)"/>
+    <use href="#diamond" transform="translate(300 618) scale(0.7)"/>
+  </g>
+
+  <rect x="28" y="28" width="544" height="744" fill="none" stroke="url(#gold)" stroke-opacity="0.5" stroke-width="1.4"/>
+  <rect x="40" y="40" width="520" height="720" fill="none" stroke="#e8c9a6" stroke-opacity="0.2"/>
+
+  <g transform="translate(300 372)">
+    <g fill="none" stroke="url(#gold)" stroke-width="1.5" opacity="0.85">
+      <path d="M-166 40A166 166 0 0 1 166 40"/>
+      <path d="M-158 40A158 158 0 0 1 158 40" stroke-dasharray="1 8" opacity="0.6"/>
+      <g fill="#e8c9a6" fill-opacity="0.12">
+        <path d="M0 44C-18-20-12-100 0-146 12-100 18-20 0 44Z" transform="rotate(-60)"/>
+        <path d="M0 44C-18-20-12-100 0-146 12-100 18-20 0 44Z" transform="rotate(-48)"/>
+        <path d="M0 44C-18-20-12-100 0-146 12-100 18-20 0 44Z" transform="rotate(-36)"/>
+        <path d="M0 44C-18-20-12-100 0-146 12-100 18-20 0 44Z" transform="rotate(-24)"/>
+        <path d="M0 44C-18-20-12-100 0-146 12-100 18-20 0 44Z" transform="rotate(-12)"/>
+        <path d="M0 44C-18-20-12-100 0-146 12-100 18-20 0 44Z"/>
+        <path d="M0 44C-18-20-12-100 0-146 12-100 18-20 0 44Z" transform="rotate(12)"/>
+        <path d="M0 44C-18-20-12-100 0-146 12-100 18-20 0 44Z" transform="rotate(24)"/>
+        <path d="M0 44C-18-20-12-100 0-146 12-100 18-20 0 44Z" transform="rotate(36)"/>
+        <path d="M0 44C-18-20-12-100 0-146 12-100 18-20 0 44Z" transform="rotate(48)"/>
+        <path d="M0 44C-18-20-12-100 0-146 12-100 18-20 0 44Z" transform="rotate(60)"/>
+      </g>
+      <path d="M0 54C-60 28-66-46 0-104 66-46 60 28 0 54Z" fill="#5a2038" fill-opacity="0.9" stroke-width="2.2"/>
+      <path d="M0-78C34-44 38 10 0 38-38 10-34-44 0-78Z" stroke-width="1.2" opacity="0.8"/>
+      <path d="M0-50c-9 14-9 30 0 44 9-14 9-30 0-44z" fill="#e8c9a6" fill-opacity="0.2" stroke-width="1.2"/>
+      <circle cy="54" r="9" fill="#e8c9a6" fill-opacity="0.25" stroke-width="1.6"/>
+      <circle cy="54" r="3" fill="#e6c692" stroke="none"/>
+      <g fill="none" stroke="url(#gold)" stroke-width="1.4" opacity="0.8">
+        <path d="M0 60l-34 14v14M0 60l34 14v14"/>
+        <circle cx="-34" cy="94" r="4" fill="#e8c9a6" fill-opacity="0.3"/>
+        <circle cx="34" cy="94" r="4" fill="#e8c9a6" fill-opacity="0.3"/>
+      </g>
+    </g>
+    <g fill="#e8c9a6" opacity="0.8">
+      <circle cx="-138" cy="40" r="2"/><circle cx="138" cy="40" r="2"/>
+      <circle cx="-96" cy="-28" r="1.8"/><circle cx="96" cy="-28" r="1.8"/>
+      <circle cx="-40" cy="-96" r="1.8"/><circle cx="40" cy="-96" r="1.8"/>
+    </g>
+  </g>
+
+  <g fill="none" stroke="url(#gold)" stroke-width="1.4" opacity="0.6" transform="translate(300 128)">
+    <path d="M-26 0l26-26 26 26M-16 0l16-16 16 16"/>
+    <circle cy="-32" r="2.4" fill="#e6c692" stroke="none"/>
+  </g>
+
+  <g>
+    <rect x="28" y="664" width="544" height="108" fill="#2a0c1d" opacity="0.55"/>
+    <path d="M28 664h544" fill="none" stroke="url(#gold)" stroke-width="1.8"/>
+    <g fill="none" stroke="url(#gold)" stroke-width="1.6" opacity="0.9">
+      <path d="M44 700a22 22 0 0 0 44 0M88 700a22 22 0 0 0 44 0M132 700a22 22 0 0 0 44 0M176 700a22 22 0 0 0 44 0M220 700a22 22 0 0 0 44 0M264 700a22 22 0 0 0 44 0M308 700a22 22 0 0 0 44 0M352 700a22 22 0 0 0 44 0M396 700a22 22 0 0 0 44 0M440 700a22 22 0 0 0 44 0M484 700a22 22 0 0 0 44 0M528 700a22 22 0 0 0 24 0"/>
+    </g>
+    <g fill="#e8c9a6" opacity="0.85">
+      <circle cx="66" cy="714" r="3"/><circle cx="110" cy="714" r="3"/><circle cx="154" cy="714" r="3"/><circle cx="198" cy="714" r="3"/>
+      <circle cx="242" cy="714" r="3"/><circle cx="286" cy="714" r="3"/><circle cx="330" cy="714" r="3"/><circle cx="374" cy="714" r="3"/>
+      <circle cx="418" cy="714" r="3"/><circle cx="462" cy="714" r="3"/><circle cx="506" cy="714" r="3"/><circle cx="544" cy="714" r="3"/>
+    </g>
+    <path d="M28 730h544" fill="none" stroke="url(#gold)" stroke-width="1" opacity="0.6"/>
+    <g fill="#e6c692" opacity="0.65">
+      <use href="#diamond" transform="translate(60 750)"/>
+      <use href="#diamond" transform="translate(120 750) scale(0.8)"/>
+      <use href="#diamond" transform="translate(180 750)"/>
+      <use href="#diamond" transform="translate(240 750) scale(0.8)"/>
+      <use href="#diamond" transform="translate(300 750)"/>
+      <use href="#diamond" transform="translate(360 750) scale(0.8)"/>
+      <use href="#diamond" transform="translate(420 750)"/>
+      <use href="#diamond" transform="translate(480 750) scale(0.8)"/>
+      <use href="#diamond" transform="translate(540 750)"/>
+    </g>
+  </g>
+
+  <g fill="none" stroke="url(#gold)" stroke-width="1.2" opacity="0.5">
+    <path d="M48 56h30M48 56v30M552 56h-30M552 56v30M48 744h30M48 744v-30M552 744h-30M552 744v-30"/>
+  </g>
+</svg>

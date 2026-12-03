@@ -1,0 +1,52 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="540" viewBox="0 0 1600 540" role="img" aria-label="Airaa festive silk sarees">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1f1714"/>
+      <stop offset="0.55" stop-color="#2d201b"/>
+      <stop offset="1" stop-color="#3e2b24"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.45" r="0.62">
+      <stop offset="0" stop-color="#5a4133" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#5a4133" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#a9853f"/>
+      <stop offset="0.5" stop-color="#d9bd82"/>
+      <stop offset="1" stop-color="#a9853f"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1600" height="540" fill="url(#bg)"/>
+  <rect width="1600" height="540" fill="url(#glow)"/>
+
+  <!-- fine inner frame -->
+  <rect x="30" y="30" width="1540" height="480" rx="4" fill="none" stroke="url(#gold)" stroke-opacity="0.45" stroke-width="1.2"/>
+
+  <!-- corner ornaments -->
+  <g fill="none" stroke="url(#gold)" stroke-opacity="0.5" stroke-width="1.2">
+    <path d="M60 96V60h36M1504 60h36v36M1540 444v36h-36M96 480H60v-36"/>
+  </g>
+
+  <!-- side arches -->
+  <g fill="none" stroke="url(#gold)" stroke-opacity="0.22" stroke-width="1.4">
+    <path d="M138 432V258c0-88 62-146 142-146s142 58 142 146v174"/>
+    <path d="M164 432V262c0-74 52-122 116-122s116 48 116 122v170"/>
+    <path d="M1322 432V258c0-88 62-146 142-146s142 58 142 146v174"/>
+    <path d="M1348 432V262c0-74 52-122 116-122s116 48 116 122v170"/>
+  </g>
+
+  <!-- small diamond motifs -->
+  <g fill="url(#gold)" fill-opacity="0.55">
+    <path d="M800 92l7 15 15 7-15 7-7 15-7-15-15-7 15-7z"/>
+    <path d="M800 404l6 13 13 6-13 6-6 13-6-13-13-6 13-6z"/>
+  </g>
+  <g stroke="url(#gold)" stroke-opacity="0.45" stroke-width="1.2">
+    <path d="M640 120h120M840 120h120"/>
+    <path d="M640 420h120M840 420h120"/>
+  </g>
+
+  <!-- wordmark -->
+  <text x="800" y="184" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="20" letter-spacing="11" fill="#d9bd82" fill-opacity="0.9">FESTIVE EDIT</text>
+  <text x="800" y="322" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="150" letter-spacing="4" fill="#f8f3e8">Airaa</text>
+  <text x="800" y="374" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="21" letter-spacing="9" fill="#d9bd82" fill-opacity="0.9">SILK SAREES  ·  LEHENGAS  ·  COUTURE</text>
+</svg>

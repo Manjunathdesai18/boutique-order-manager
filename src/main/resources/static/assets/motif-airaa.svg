@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240" fill="none" role="img" aria-label="Decorative lotus motif">
+  <g stroke="#d9bd82" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" opacity="0.55">
+    <path d="M120 34c-23 28-23 62 0 89 23-27 23-61 0-89z"/>
+    <path d="M120 123c-31-10-50-34-53-64 30 3 54 22 63 54"/>
+    <path d="M120 123c31-10 50-34 53-64-30 3-54 22-63 54"/>
+    <path d="M120 123c-15 22-15 47 0 68 15-21 15-46 0-68z"/>
+    <path d="M120 191c-22 0-39-7-52-20 17-7 36-4 52 8 16-12 35-15 52-8-13 13-30 20-52 20z"/>
+    <path d="M78 191c-13 3-23 11-29 23M162 191c13 3 23 11 29 23"/>
+    <path d="M120 58c-13 17-13 37 0 55 13-18 13-38 0-55z"/>
+    <circle cx="120" cy="123" r="3"/>
+    <path d="M52 90c16 2 28 11 35 26M188 90c-16 2-28 11-35 26"/>
+  </g>
+</svg>
