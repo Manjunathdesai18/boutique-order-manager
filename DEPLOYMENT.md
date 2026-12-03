@@ -170,7 +170,7 @@ If SMS or SMTP credentials are not ready, leave those features disabled. UPI che
 
 ## 6. GitHub Actions deployment (optional)
 
-The repo includes `.github/workflows/ci-cd.yml`. It tests, builds a GHCR image, and deploys over SSH on every push to `main`.
+The repo includes `.github/workflows/ci-cd.yml`. Every push to `main` runs the tests and publishes a GHCR image. The SSH deployment job is skipped until you explicitly enable it.
 
 Create a GitHub **production** environment and these repository secrets:
 
@@ -181,6 +181,8 @@ Create a GitHub **production** environment and these repository secrets:
 | `VPS_USER` | SSH user |
 | `VPS_SSH_KEY` | Private deploy key |
 | `VPS_DEPLOY_PATH` | Absolute path on the server, e.g. `/home/ubuntu/boutique` |
+
+Then add a repository **variable** (Settings → Secrets and variables → Actions → Variables) named `DEPLOY_ENABLED` with the value `true`. The deploy job only runs when this variable is exactly `true`, so leave it unset while preparing the server.
 
 On the server, create the deploy directory with a `.env` that includes an `APP_IMAGE` line. The workflow updates that line with the new GHCR image tag. Keep the real `.env` only on the server.
 
